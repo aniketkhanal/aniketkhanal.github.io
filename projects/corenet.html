@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>CoReNet · Aniket Khanal</title>
+<meta name="description" content="CoReNet: a compact classifier that encodes the decay chain of collider events in its architecture.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<div class="wrap">
+
+<a class="back" href="../index.html">← Aniket Khanal</a>
+
+<article>
+<div class="page-head">
+  <h1>CoReNet</h1>
+  <p class="meta">Combinatorial Residual Network · Carnegie Mellon University, CMS experiment</p>
+  <p class="lede">A small classifier for collider events that builds the known chain of particle decays into its architecture, instead of asking a large network to learn it from data.</p>
+  <ul class="links">
+    <li><a href="https://arxiv.org/abs/2610.40749">Paper (arXiv:2610.40749)</a></li>
+    <li><a href="https://github.com/cms-cmu/CoReNet">Code</a></li>
+    <li><a href="https://doi.org/10.5281/zenodo.23567532">Datasets</a></li>
+  </ul>
+</div>
+
+<section>
+  <h2>The problem</h2>
+  <p>Many events at the Large Hadron Collider end in several jets that come from the decays of heavy particles. To interpret an event, a model has to know, at least implicitly, which jets came from which parent particle. Jets are hard to tell apart, so this is a combinatorial problem.</p>
+  <p>A common approach is to train a large network to find the jet assignment using simulation truth, and then classify. But in an analysis the assignment is only an intermediate step: what matters is how well the final score separates signal from background.</p>
+</section>
+
+<section>
+  <h2>The idea</h2>
+  <p>CoReNet encodes the decay chain directly. It builds the event representation level by level along the decay hierarchy: jets are combined into candidates for the intermediate particles, and these into candidates for the full decay. Every jet assignment hypothesis is evaluated with the same shared weights, and the hypotheses are combined with learned weights.</p>
+  <ul>
+    <li>The exchange symmetries of the decay are built in rather than learned.</li>
+    <li>The network size does not depend on the number of hypotheses.</li>
+    <li>It is trained with the classification loss alone, with no simulation-truth jet assignments.</li>
+  </ul>
+  <figure>
+    <a class="frame" href="../img/corenet_architecture.png"><img src="../img/corenet_architecture.png" alt="Diagram of the CoReNet architecture for HH to 4b: four candidate jets are combined into six dijets, grouped into three pairing hypotheses, pooled with learned weights into an event representation, and mapped to the classifier output." loading="lazy"></a>
+    <figcaption>CoReNet for HH&nbsp;→&nbsp;4b. Four candidate jets form six dijets, grouped into three pairing hypotheses; the hypotheses are pooled with learned weights into one event representation. Figure from the paper.</figcaption>
+  </figure>
+</section>
+
+<section>
+  <h2>Results</h2>
+  <p>On simulated Higgs boson pair production (HH&nbsp;→&nbsp;4b) against QCD multijet events, CoReNet slightly outperforms a 560k-parameter transformer that I trained and tuned as the reference:</p>
+  <div class="stat">
+    <div><span class="k">CoReNet</span><span class="v">~1,500 parameters</span></div>
+    <div><span class="k">Transformer reference</span><span class="v">560k parameters</span></div>
+    <div><span class="k">AUC</span><span class="v">0.866</span></div>
+    <div><span class="k">AUC</span><span class="v">0.859</span></div>
+    <div><span class="k">Training, one GPU</span><span class="v">~6 min per fold</span></div>
+    <div><span class="k">Training, one GPU</span><span class="v">3–4 hours</span></div>
+  </div>
+  <p>Its hypothesis weights pick the correct jet pairing in most signal events, even though it is never trained to find it.</p>
+  <p>Only the encoded decay chain is specific to the final state, so we also tested it on HH&nbsp;→&nbsp;bbWW against top quark pairs. There, also encoding the decay chain of the dominant background improves the AUC from 0.886 to 0.900, and CoReNet again performs comparably to the transformer with more than two orders of magnitude fewer parameters.</p>
+</section>
+
+<section>
+  <h2>My role</h2>
+  <p>The paper is a collaboration within our group, with authors listed alphabetically. I developed CoReNet, which generalizes our group's original network (used in two CERN analyses) and a variant I developed for a second analysis that incorporates the dominant background's structure. I produced the paper's results and am the primary maintainer of the open-source library.</p>
+</section>
+
+<section>
+  <h2>The library</h2>
+  <p>The <a href="https://github.com/cms-cmu/CoReNet">PyTorch library</a> trains and evaluates CoReNet on any final state described by its decay chain in a short configuration file. It ships worked examples for HH&nbsp;→&nbsp;4b, HH&nbsp;→&nbsp;bbWW and ttH.</p>
+  <ul>
+    <li>Command-line tools to validate inputs, train, evaluate, export to TorchScript and ONNX, and write an HTML report of each run.</li>
+    <li>Unit tests and continuous integration.</li>
+    <li>A reproducible environment pinned with pixi.</li>
+    <li>A versioned release on <a href="https://doi.org/10.5281/zenodo.23577720">Zenodo</a>; the training datasets are on <a href="https://doi.org/10.5281/zenodo.23567532">Zenodo</a> and the <a href="https://huggingface.co/datasets/aniketkhanal/corenet-training-samples">Hugging Face Hub</a>.</li>
+  </ul>
+</section>
+</article>
+
+</div>
+
+<footer><div class="wrap">
+  <ul class="links">
+    <li><a href="../index.html">Home</a></li>
+    <li><a href="mailto:aniketk@andrew.cmu.edu">aniketk@andrew.cmu.edu</a></li>
+    <li><a href="https://github.com/aniketkhanal">GitHub</a></li>
+    <li><a href="https://linkedin.com/in/aniketkhanal">LinkedIn</a></li>
+  </ul>
+</div></footer>
+
+</body>
+</html>

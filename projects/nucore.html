@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>NuCoRe · Aniket Khanal</title>
+<meta name="description" content="NuCoRe: neutrino momentum regression with per-event uncertainty for semileptonic collider events.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<div class="wrap">
+
+<a class="back" href="../index.html">← Aniket Khanal</a>
+
+<article>
+<div class="page-head">
+  <h1>NuCoRe</h1>
+  <p class="meta">Neutrino Correction and Reconstruction · Carnegie Mellon University</p>
+  <p class="lede">A compact network that infers the 3D momentum of a particle the detector cannot see, and says how uncertain it is, event by event.</p>
+  <ul class="links">
+    <li><a href="https://github.com/aniketkhanal/NuCoRe">Code</a></li>
+  </ul>
+</div>
+
+<section>
+  <h2>The problem</h2>
+  <p>In semileptonic HH&nbsp;→&nbsp;bbWW events, one W boson decays to a lepton and a neutrino. The neutrino leaves the detector unseen: only the missing transverse momentum is measured, and the momentum along the beam is unknown.</p>
+  <p>The usual fix is a physical constraint: require the lepton and neutrino to have the W boson's mass, which gives two possible solutions. But in these events the W boson is on its mass shell only some of the time, so the constraint helps in some events and misleads in others.</p>
+</section>
+
+<section>
+  <h2>The approach</h2>
+  <p>NuCoRe carries both hypotheses instead of committing to one:</p>
+  <ul>
+    <li><b>On shell:</b> correct the missing transverse momentum to the neutrino, solve the W-mass constraint for its two solutions, and score which one to keep.</li>
+    <li><b>Off shell:</b> a second head regresses the full 3D momentum directly.</li>
+  </ul>
+  <p>A classifier gives the probability that the W boson is on shell, and the two predictions are blended smoothly by that probability. Each head also predicts a full 3×3 covariance of the momentum, so every event comes with its own uncertainty. An attention block, in which the leptonic W attends over the jets, picks the two jets of the other W boson, and the network reconstructs the W and Higgs boson masses.</p>
+  <div class="flow" role="img" aria-label="NuCoRe flow: inputs, shared encoder, jet attention, then an on-shell head and an off-shell head, blended by the on-shell probability into the outputs.">
+    <div class="box"><b>Inputs</b><span>lepton, missing p<sub>T</sub>, jets</span></div>
+    <div class="arrow">→</div>
+    <div class="box"><b>Shared encoder</b><span>objects, dijet masses</span></div>
+    <div class="arrow">→</div>
+    <div class="box"><b>Jet attention</b><span>W attends over jets</span></div>
+    <div class="arrow">→</div>
+    <div class="stack">
+      <div class="box"><b>On-shell head</b><span>W-mass solutions</span></div>
+      <div class="box"><b>Off-shell head</b><span>direct regression</span></div>
+    </div>
+    <div class="arrow">→</div>
+    <div class="box"><b>Blend</b><span>by on-shell probability</span></div>
+    <div class="arrow">→</div>
+    <div class="box"><b>Outputs</b><span>momentum + covariance, W jets, masses</span></div>
+  </div>
+</section>
+
+<section>
+  <h2>Training</h2>
+  <p>NuCoRe is trained on DELPHES simulation, supervised by the true neutrino momentum through a Gaussian likelihood for each head. There is no jet-assignment loss: the choice of jets is learned through the attention weights and the masses the network computes from them. It was developed for HH&nbsp;→&nbsp;bbWW, and the repository also includes configurations for top quark pairs, H&nbsp;→&nbsp;WW and W+jets.</p>
+</section>
+
+<section>
+  <h2>Software</h2>
+  <p>The <a href="https://github.com/aniketkhanal/NuCoRe">open-source package</a> converts DELPHES ntuples, validates input files, trains, evaluates and writes resolution and mass figures, in a reproducible environment pinned with pixi.</p>
+</section>
+</article>
+
+</div>
+
+<footer><div class="wrap">
+  <ul class="links">
+    <li><a href="../index.html">Home</a></li>
+    <li><a href="mailto:aniketk@andrew.cmu.edu">aniketk@andrew.cmu.edu</a></li>
+    <li><a href="https://github.com/aniketkhanal">GitHub</a></li>
+    <li><a href="https://linkedin.com/in/aniketkhanal">LinkedIn</a></li>
+  </ul>
+</div></footer>
+
+</body>
+</html>

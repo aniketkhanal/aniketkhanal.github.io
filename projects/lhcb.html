@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>LHCb · Aniket Khanal</title>
+<meta name="description" content="Undergraduate research on the LHCb experiment at CERN, University of Cincinnati.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<div class="wrap">
+
+<a class="back" href="../index.html">← Aniket Khanal</a>
+
+<article>
+<div class="page-head">
+  <h1>LHCb at CERN</h1>
+  <p class="meta">University of Cincinnati, 2021 to 2023 · Advisor: Prof. Michael D. Sokoloff</p>
+  <p class="lede">My undergraduate research on the LHCb experiment: modeling for a published measurement, and a simulation of how slow charged particles bend through the detector's magnet.</p>
+  <ul class="links">
+    <li><a href="https://doi.org/10.1103/PhysRevC.109.024907">Paper (Phys. Rev. C)</a></li>
+    <li><a href="https://github.com/aniketkhanal/uclhcb">Code</a></li>
+  </ul>
+</div>
+
+<section>
+  <h2 id="measurement">A published measurement</h2>
+  <p>I worked on signal and background modeling for the LHCb measurement of η and η′ meson production in proton-proton and proton-lead collisions, published as <a href="https://doi.org/10.1103/PhysRevC.109.024907">Phys. Rev. C 109, 024907 (2024)</a>.</p>
+</section>
+
+<section>
+  <h2 id="tracks">Tracking slow particles through the magnet</h2>
+  <p>Low-momentum particles curve strongly in LHCb's magnetic field. I wrote a Python simulation that propagates simulated tracks through a map of the magnetic field, past the vertex locator, upstream tracker and scintillating-fiber tracker, and compares the extrapolated path with the true one.</p>
+  <figure>
+    <a class="frame" href="../img/lhcb_track.png"><img src="../img/lhcb_track.png" alt="Plot of a simulated LHCb track in the x versus z plane, with the extrapolated track following the true track through the vertex locator, upstream tracker and scintillating-fiber hits." loading="lazy"></a>
+    <figcaption>A simulated track (blue) and the extrapolated path (dashed), with the hits in the vertex locator, upstream tracker and scintillating-fiber tracker. From the code repository.</figcaption>
+  </figure>
+  <p>I also prototyped a logistic-regression quality classifier.</p>
+</section>
+</article>
+
+</div>
+
+<footer><div class="wrap">
+  <ul class="links">
+    <li><a href="../index.html">Home</a></li>
+    <li><a href="mailto:aniketk@andrew.cmu.edu">aniketk@andrew.cmu.edu</a></li>
+    <li><a href="https://github.com/aniketkhanal">GitHub</a></li>
+    <li><a href="https://linkedin.com/in/aniketkhanal">LinkedIn</a></li>
+  </ul>
+</div></footer>
+
+</body>
+</html>
