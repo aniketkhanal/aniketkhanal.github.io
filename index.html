@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Aniket Khanal · Scientific Machine Learning</title>
+<meta name="description" content="Aniket Khanal, physics PhD candidate at Carnegie Mellon University working on scientific machine learning for the CMS experiment at CERN.">
+<style>
+  :root{
+    --ink:#1b1f24; --muted:#5b6470; --line:#e3e6ea; --bg:#ffffff; --soft:#f6f7f9;
+    --accent:#1f5fa8; --accent-soft:#e8f0fa;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{ --ink:#e6e8eb; --muted:#9aa3ad; --line:#2b3138; --bg:#121417; --soft:#1a1d21;
+           --accent:#7fb0ea; --accent-soft:#1c2a3a; }
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:var(--bg);color:var(--ink);
+       font:17px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",Inter,Roboto,"Helvetica Neue",Arial,sans-serif;}
+  a{color:var(--accent);text-decoration:none}
+  a:hover{text-decoration:underline}
+  .wrap{max-width:860px;margin:0 auto;padding:0 24px}
+  nav{position:sticky;top:0;background:color-mix(in srgb,var(--bg) 92%,transparent);
+      backdrop-filter:blur(6px);border-bottom:1px solid var(--line);z-index:10}
+  nav .wrap{display:flex;justify-content:space-between;align-items:center;height:56px}
+  nav .brand{font-weight:650;color:var(--ink)}
+  nav .links a{margin-left:22px;color:var(--muted);font-size:15px}
+  nav .links a:hover{color:var(--ink);text-decoration:none}
+  header{padding:72px 0 40px}
+  h1{font-size:40px;line-height:1.15;margin:0 0 10px;letter-spacing:-0.02em}
+  .role{font-size:19px;color:var(--muted);margin:0 0 22px}
+  .lead{font-size:18px;max-width:720px;margin:0 0 26px}
+  .buttons{display:flex;flex-wrap:wrap;gap:10px}
+  .btn{display:inline-block;padding:8px 16px;border:1px solid var(--line);border-radius:8px;
+       color:var(--ink);font-size:15px;background:var(--soft)}
+  .btn:hover{border-color:var(--accent);text-decoration:none}
+  .btn.primary{background:var(--accent);border-color:var(--accent);color:#fff}
+  @media (prefers-color-scheme: dark){ .btn.primary{color:#0d1117} }
+  section{padding:36px 0;border-top:1px solid var(--line)}
+  h2{font-size:14px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin:0 0 22px;font-weight:600}
+  .card{padding:22px 24px;border:1px solid var(--line);border-radius:12px;margin-bottom:16px;background:var(--bg)}
+  .card h3{margin:0 0 4px;font-size:19px}
+  .tag{display:inline-block;font-size:12.5px;padding:2px 9px;border-radius:99px;background:var(--accent-soft);
+       color:var(--accent);margin:0 6px 8px 0;font-weight:550}
+  .card p{margin:8px 0 10px}
+  .card .meta a{font-size:15px;margin-right:16px;font-weight:550}
+  .highlight{font-weight:600}
+  ul.plain{list-style:none;padding:0;margin:0}
+  ul.plain li{padding:10px 0;border-bottom:1px solid var(--line)}
+  ul.plain li:last-child{border-bottom:none}
+  .muted{color:var(--muted)}
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px}
+  .skill{padding:14px 16px;background:var(--soft);border-radius:10px;font-size:15px}
+  .skill b{display:block;margin-bottom:4px;font-size:14px;color:var(--muted);font-weight:600}
+  footer{padding:34px 0 60px;border-top:1px solid var(--line);color:var(--muted);font-size:14px}
+  @media (max-width:600px){ h1{font-size:32px} nav .links{display:none} header{padding:48px 0 28px} }
+</style>
+</head>
+<body>
+
+<nav><div class="wrap">
+  <a class="brand" href="#">Aniket Khanal</a>
+  <div class="links">
+    <a href="#projects">Projects</a><a href="#publications">Publications</a><a href="#skills">Skills</a><a href="#contact">Contact</a>
+  </div>
+</div></nav>
+
+<div class="wrap">
+
+<header>
+  <h1>Aniket Khanal</h1>
+  <p class="role">Physics PhD Candidate · Carnegie Mellon University · CMS Experiment at CERN</p>
+  <p class="lead">I work on scientific machine learning: compact architectures that build known structure into the model, density-ratio methods that correct for distribution shift, and uncertainty-aware regression.</p>
+  <div class="buttons">
+    <a class="btn primary" href="cv.pdf">CV (PDF)</a>
+    <a class="btn" href="https://github.com/aniketkhanal">GitHub</a>
+    <a class="btn" href="https://linkedin.com/in/aniketkhanal">LinkedIn</a>
+    <a class="btn" href="mailto:aniketk@andrew.cmu.edu">Email</a>
+  </div>
+</header>
+
+<section id="projects">
+  <h2>Projects</h2>
+
+  <div class="card">
+    <span class="tag">Architecture design</span><span class="tag">PyTorch</span><span class="tag">Open source</span>
+    <h3>CoReNet: a compact architecture with built-in structure</h3>
+    <p>An architecture that incorporates known structure in the data-generating process and generalizes our group's original network (used in two CERN analyses). On the original task, <span class="highlight">CoReNet uses ~1,500 parameters to slightly outperform a 560k-parameter transformer</span> I trained and tuned (AUC 0.866 vs. 0.859), while training in ~6 minutes per fold on one GPU versus 3–4 hours. It also generalizes a variant I developed for a second analysis, incorporating the dominant background's structure to improve AUC from 0.886 to 0.900.</p>
+    <p>I produced the paper's results and am the primary maintainer of the open-source PyTorch library: unit tests, CI, reproducible environment, evaluation reports, Zenodo release and Hugging Face datasets.</p>
+    <div class="meta"><a href="https://arxiv.org/abs/2610.40749">Paper (arXiv:2610.40749)</a><a href="https://github.com/cms-cmu/CoReNet">Code</a></div>
+  </div>
+
+  <div class="card">
+    <span class="tag">Density ratios</span><span class="tag">Distribution shift</span>
+    <h3>Data-driven background estimate <span class="muted" style="font-weight:400;font-size:16px">(paper in preparation)</span></h3>
+    <p>Simulation describes one background in our analysis poorly, so I am implementing a data-driven estimate. A compact classifier learns the density ratio between a tight and a looser data selection; under a covariate-shift assumption, reweighting the looser selection predicts the background. On validation datasets built by mixing real data, the reweighted prediction matches the target distribution within systematic uncertainties.</p>
+  </div>
+
+  <div class="card">
+    <span class="tag">Regression</span><span class="tag">Uncertainty quantification</span>
+    <h3>NuCoRe: 3D regression with uncertainty</h3>
+    <p>A network that recovers the 3D momentum of a particle the detector cannot see. Because a physical constraint holds only sometimes, the model predicts the momentum under each hypothesis, each with its own full covariance, and a classifier weighs the hypotheses.</p>
+    <div class="meta"><a href="https://github.com/aniketkhanal/NuCoRe">Code</a></div>
+  </div>
+
+  <div class="card">
+    <span class="tag">Earlier work</span>
+    <h3>LHCb at CERN and INFN Florence</h3>
+    <p><b>LHCb (University of Cincinnati, 2021–2023):</b> signal and background modeling for a published measurement; a Python simulation of low-momentum particle tracks through the detector's magnetic field. <a href="https://github.com/aniketkhanal/uclhcb">Code</a></p>
+    <p><b>INFN Florence (DOE/INFN exchange, 2022):</b> quantum classifiers in Qiskit and PennyLane, benchmarked against classical models.</p>
+  </div>
+</section>
+
+<section id="publications">
+  <h2>Publications</h2>
+  <ul class="plain">
+    <li>J. Alison, P. Bryant, A. Gomez Espinosa, C. Guinto-Brody, <b>A. Khanal</b>, C. Liu, S. Murthy, G. Zhao (alphabetical), “Combinatorial Residual Network: a decay-chain-aware classifier without explicit jet assignment,” <a href="https://arxiv.org/abs/2610.40749">arXiv:2610.40749</a>, submitted to SciPost.</li>
+    <li>LHCb Collaboration (incl. <b>A. Khanal</b>), “Studies of η and η′ production in pp and pPb collisions,” <a href="https://doi.org/10.1103/PhysRevC.109.024907">Phys. Rev. C 109, 024907 (2024)</a>.</li>
+  </ul>
+</section>
+
+<section id="skills">
+  <h2>Skills</h2>
+  <div class="grid">
+    <div class="skill"><b>Machine learning</b>Deep learning (PyTorch, GPU), transformers, equivariant networks, uncertainty quantification</div>
+    <div class="skill"><b>Statistics</b>Statistical inference, density-ratio estimation, domain adaptation, cross-validation</div>
+    <div class="skill"><b>Software &amp; HPC</b>Python, NumPy, git, pytest, CI, Docker, Snakemake, Slurm, HTCondor, AI coding agents</div>
+  </div>
+</section>
+
+<section id="contact">
+  <h2>Education &amp; Teaching</h2>
+  <ul class="plain">
+    <li><b>Carnegie Mellon University</b>: Ph.D. in Physics (expected 2028); M.S. in Physics (2025). Pake Presidential Fellowship in Physics.</li>
+    <li><b>University of Cincinnati</b>: B.S. in Physics and B.A. in Mathematics (2023).</li>
+    <li><b>Teaching</b>: Facilitator, CERN/Fermilab data-analysis school (2026); Teaching Assistant, CMU Physics.</li>
+  </ul>
+</section>
+
+</div>
+
+<footer><div class="wrap">
+  Aniket Khanal · <a href="mailto:aniketk@andrew.cmu.edu">aniketk@andrew.cmu.edu</a> · <a href="https://github.com/aniketkhanal">GitHub</a> · <a href="https://linkedin.com/in/aniketkhanal">LinkedIn</a>
+</div></footer>
+
+</body>
+</html>
